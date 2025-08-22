@@ -1,0 +1,30 @@
+import pytest
+from selenium.webdriver.common.by import By
+from selenium import webdriver
+from selenium.webdriver.support.wait import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+from url_data import *
+from constant_data import *
+from locators import Locators
+
+@pytest.fixture
+def st_driver():
+    
+    st_driver = webdriver.Chrome()
+    st_driver.maximize_window()
+    yield st_driver
+    st_driver.quit()
+
+@pytest.fixture
+def log_in(st_driver):
+
+    driver = st_driver
+    driver.get(login_page)
+
+    driver.find_element(*Locators.LOG_FIELD_EMAIL).send_keys(real_login)
+    driver.find_element(*Locators.LOG_FIELD_PASSWORD).send_keys(real_password)
+    driver.find_element(*Locators.LOG_BUTTON_ENTRANCE).click()  
+
+    WebDriverWait(driver, 15).until(EC.visibility_of_element_located((Locators.BUTTON_PLACE_ORDER_MAIN_PAGE)))
+
+    return driver
