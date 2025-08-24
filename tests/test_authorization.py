@@ -30,7 +30,7 @@ class TestAuthorization:
     def test_authorization_from_personal_account_page(self, st_driver):
 
         driver = st_driver 
-        driver.get(login_page)
+        driver.get(site_main_page+login_page)
 
         driver.find_element(*Locators.LOG_FIELD_EMAIL).send_keys(real_login)
         driver.find_element(*Locators.LOG_FIELD_PASSWORD).send_keys(real_password)
@@ -44,7 +44,7 @@ class TestAuthorization:
     def test_authorization_with_button_entrance_in_reg_page(self, st_driver):
 
         driver = st_driver
-        driver.get(registration_page)
+        driver.get(site_main_page+registration_page)
 
         driver.find_element(*Locators.LINK_FOR_ENTRANCE_IN_REG_FORM).click()
 
@@ -61,7 +61,7 @@ class TestAuthorization:
     def test_authorization_from_password_recovery_page(self, st_driver):
 
         driver = st_driver
-        driver.get(password_recovery_page)
+        driver.get(site_main_page+password_recovery_page)
 
         driver.find_element(*Locators.LINK_FOR_ENTRANCE_IN_PASS_RECOVERY).click()
 

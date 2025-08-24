@@ -21,4 +21,4 @@ class TestLogOut:
 
         WebDriverWait(driver, 15).until(EC.visibility_of_element_located((Locators.LOG_BUTTON_ENTRANCE)))
 
-        assert driver.current_url == login_page
+        assert driver.current_url == site_main_page+login_page

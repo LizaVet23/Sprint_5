@@ -12,7 +12,7 @@ class TestRegistration:
     def test_success_registration(self, st_driver):
 
         driver = st_driver
-        driver.get(registration_page)
+        driver.get(site_main_page+registration_page)
 
         driver.find_element(*Locators.REG_FIELD_NAME).send_keys(NameGenerator().name_generation())
         driver.find_element(*Locators.REG_FIELD_EMAIL).send_keys(EmaildGenerator().generate_email())
@@ -21,13 +21,13 @@ class TestRegistration:
 
         WebDriverWait(driver, 15).until(EC.visibility_of_element_located((Locators.LOG_SING_ENTRANCE)))
         
-        assert driver.current_url == login_page
+        assert driver.current_url == site_main_page+login_page
 
     
     def test_failed_registration_with_incorrect_password(self, st_driver):
 
         driver = st_driver
-        driver.get(registration_page)
+        driver.get(site_main_page+registration_page)
 
         driver.find_element(*Locators.REG_FIELD_NAME).send_keys(NameGenerator().name_generation())
         driver.find_element(*Locators.REG_FIELD_EMAIL).send_keys(EmaildGenerator().generate_email())

@@ -19,7 +19,7 @@ def st_driver():
 def log_in(st_driver):
 
     driver = st_driver
-    driver.get(login_page)
+    driver.get(site_main_page+login_page)
 
     driver.find_element(*Locators.LOG_FIELD_EMAIL).send_keys(real_login)
     driver.find_element(*Locators.LOG_FIELD_PASSWORD).send_keys(real_password)

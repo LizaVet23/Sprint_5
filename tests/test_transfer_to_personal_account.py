@@ -17,7 +17,7 @@ class TestTransitionToPersonalAccount:
 
         WebDriverWait(driver, 15).until(EC.visibility_of_element_located((Locators.LINK_PROFILE_IN_PROFILE_PAGE)))
 
-        assert driver.current_url == personal_account_page
+        assert driver.current_url == site_main_page+personal_account_page
 
     
     def test_transition_to_personal_account_from_order_feed_page(self, log_in):
@@ -32,5 +32,5 @@ class TestTransitionToPersonalAccount:
 
         WebDriverWait(driver, 15).until(EC.visibility_of_element_located((Locators.LINK_PROFILE_IN_PROFILE_PAGE)))
 
-        assert driver.current_url == personal_account_page
+        assert driver.current_url == site_main_page+personal_account_page
 

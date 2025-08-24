@@ -1,3 +1,4 @@
+import pytest
 from selenium.webdriver.common.by import By
 from selenium import webdriver
 from selenium.webdriver.support.wait import WebDriverWait
@@ -9,30 +10,26 @@ from locators import Locators
 
 class TestTransferInConstructor:
 
-    def test_transfer_to_sauces_section(self, log_in):
+
+    @pytest.mark.parametrize(
+        "section_links, status_locator",
+        [
+            ([Locators.LINK_TO_SAUCES_SECTION], Locators.STATUS_OF_SAUCES_SECTION),
+            ([Locators.LINK_TO_TOPPINGS_SECTION], Locators.STATUS_OF_TOPPINGS_SECTION),
+            ([Locators.LINK_TO_SAUCES_SECTION, Locators.LINK_TO_BUN_SECTION], Locators.STATUS_OF_BUN_SECTION)
+        ]
+    )
+
+    def test_transfer_in_constructor_sections(self, log_in, section_links, status_locator):
 
         driver = log_in
 
-        driver.find_element(*Locators.LINK_TO_SAUCES_SECTION).click()
+        for link in section_links:
 
-        assert driver.find_element(*Locators.STATUS_OF_SAUCES_SECTION).get_attribute('class') == CLASS_SELECTED_SECTION_OF_CONSTRUCTOR
+            driver.find_element(*link).click()
 
 
-    def test_transfer_to_toppings_section(self, log_in):
+        assert driver.find_element(*status_locator).get_attribute('class') == Locators.CLASS_SELECTED_SECTION_OF_CONSTRUCTOR
 
-        driver = log_in
 
-        driver.find_element(*Locators.LINK_TO_TOPPINGS_SECTION).click()  
-
-        assert driver.find_element(*Locators.STATUS_OF_TOPPINGS_SECTION).get_attribute('class') == CLASS_SELECTED_SECTION_OF_CONSTRUCTOR
-
-    
-    def test_transfer_to_bun_section(self, log_in):
-
-        driver = log_in
-
-        driver.find_element(*Locators.LINK_TO_SAUCES_SECTION).click()
-        driver.find_element(*Locators.LINK_TO_BUN_SECTION).click()
-         
-        assert driver.find_element(*Locators.STATUS_OF_BUN_SECTION).get_attribute('class') == CLASS_SELECTED_SECTION_OF_CONSTRUCTOR
               
